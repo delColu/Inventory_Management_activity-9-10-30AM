@@ -30,7 +30,7 @@ const showingNavigationDropdown = ref(false);
                             </div>
 
                             <!-- Navigation Links -->
-                            <div
+<div
                                 class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex"
                             >
                                 <NavLink
@@ -38,6 +38,18 @@ const showingNavigationDropdown = ref(false);
                                     :active="route().current('dashboard')"
                                 >
                                     Dashboard
+                                </NavLink>
+                                <NavLink href="/inventory" :active="route().current('inventory.index')">
+                                    Inventory
+                                </NavLink>
+                                <NavLink href="/products" :active="route().current('products.index')">
+                                    Products
+                                </NavLink>
+                                <NavLink href="/supplier" :active="route().current('supplier.index')">
+                                    Suppliers
+                                </NavLink>
+                                <NavLink href="/users" :active="route().current('users.index')">
+                                    Users
                                 </NavLink>
                             </div>
                         </div>
@@ -139,12 +151,24 @@ const showingNavigationDropdown = ref(false);
                     }"
                     class="sm:hidden"
                 >
-                    <div class="space-y-1 pb-3 pt-2">
+<div class="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink
                             :href="route('dashboard')"
                             :active="route().current('dashboard')"
                         >
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href="/inventory" :active="route().current('inventory.index')">
+                            Inventory
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href="/products" :active="route().current('products.index')">
+                            Products
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href="/supplier" :active="route().current('supplier.index')">
+                            Suppliers
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href="/users" :active="route().current('users.index')">
+                            Users
                         </ResponsiveNavLink>
                     </div>
 

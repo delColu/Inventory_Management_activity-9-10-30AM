@@ -22,8 +22,9 @@ class inventoryFactory extends Factory
     {
         return [
             'category' => $this->faker->word,
-            'product_id' => Product::factory(),
+            'product_id' => Product::inRandomOrder()->first()?->id,
             'quantity' => $this->faker->numberBetween(1, 1000),
         ];
     }
+
 }

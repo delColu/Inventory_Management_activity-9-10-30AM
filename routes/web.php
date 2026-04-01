@@ -22,6 +22,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+Route::resource('inventory', \App\Http\Controllers\InventoryController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    Route::resource('products', \App\Http\Controllers\ProductController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    Route::resource('supplier', \App\Http\Controllers\SupplierController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    Route::resource('users', \App\Http\Controllers\UserController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 });
 
 require __DIR__.'/auth.php';

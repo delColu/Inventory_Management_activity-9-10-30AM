@@ -19,4 +19,9 @@ class Product extends Model
     {
         return $this->hasOne(Inventory::class);
     }
+
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class);
+    }
 }
